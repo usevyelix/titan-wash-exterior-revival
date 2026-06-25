@@ -202,10 +202,10 @@ document.querySelectorAll("[data-count]").forEach((counter) => {
   counterObserver.observe(counter);
 });
 
-quoteForm.addEventListener("submit", (event) => {
+quoteForm.addEventListener("submit", async (event) => {
   const isLocalPreview = ["", "localhost", "127.0.0.1"].includes(window.location.hostname);
-
-  if (!isLocalPreview) return;
+  const submitButton = quoteForm.querySelector("[type='submit']");
+  const defaultNote = `Fast quotes available. Call or text <a href="tel:+12109474405">210-947-4405</a> for the quickest response.`;
 
   event.preventDefault();
 
@@ -216,7 +216,43 @@ quoteForm.addEventListener("submit", (event) => {
 
   const formData = new FormData(quoteForm);
   const name = formData.get("name") || "there";
-  formNote.classList.add("success");
-  formNote.innerHTML = `Thanks, ${name}. This local preview is ready for live form capture on deployment. For now, call or text <a href="tel:+12109474405">210-947-4405</a>.`;
-  quoteForm.reset();
+
+  if (isLocalPreview) {
+    formNote.classList.remove("error");
+    formNote.classList.add("success");
+    formNote.innerHTML = `Thanks, ${name}. This local preview is ready for live email delivery on deployment. For now, call or text <a href="tel:+12109474405">210-947-4405</a>.`;
+    quoteForm.reset();
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.setAttribute("aria-busy", "true");
+  formNote.classList.remove("success", "error");
+  formNote.textContent = "Sending your quote request...";
+
+  try {
+    const response = await fetch(quoteForm.action, {
+      method: "POST",
+      headers: { Accept: "application/json" },
+      body: formData
+    });
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || "Unable to send the quote request.");
+    }
+
+    window.location.href = quoteForm.dataset.successUrl || "/thank-you.html";
+  } catch (error) {
+    formNote.classList.add("error");
+    formNote.innerHTML = `We could not send that just now. Please call or text <a href="tel:+12109474405">210-947-4405</a>, or try again in a minute.`;
+  } finally {
+    submitButton.disabled = false;
+    submitButton.removeAttribute("aria-busy");
+
+    if (!formNote.classList.contains("error") && !formNote.classList.contains("success")) {
+      formNote.innerHTML = defaultNote;
+    }
+  }
 });

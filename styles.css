@@ -576,6 +576,14 @@ h3 {
   border-radius: var(--radius);
 }
 
+.form-note.error {
+  padding: 12px;
+  color: #6e160f;
+  background: #fff0ed;
+  border: 1px solid #f0b2a8;
+  border-radius: var(--radius);
+}
+
 .trust-band {
   background: var(--white);
   border-bottom: 1px solid var(--line);

@@ -209,7 +209,7 @@
               <h2>Get a fast exterior cleaning quote.</h2>
               <p>Tell us what needs cleaning and Titan Wash will follow up quickly.</p>
             </div>
-            <form class="quote-form" name="titan-quote" method="POST" action="/thank-you.html" data-netlify="true" netlify-honeypot="bot-field" data-quote-form>
+            <form class="quote-form" name="titan-quote" method="POST" action="/api/contact" data-success-url="/thank-you.html" data-quote-form>
               <input type="hidden" name="form-name" value="titan-quote">
               <p class="hidden-field">
                 <label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label>
@@ -251,7 +251,7 @@
                 <i data-lucide="send" aria-hidden="true"></i>
                 Request Free Quote
               </button>
-              <p class="form-note" data-form-note>Fast quotes available. Call or text <a href="tel:+12109474405">210-947-4405</a> for the quickest response.</p>
+              <p class="form-note" data-form-note aria-live="polite">Fast quotes available. Call or text <a href="tel:+12109474405">210-947-4405</a> for the quickest response.</p>
             </form>
           </aside>
         </div>
